@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Play Designs — Pricing</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f0f0f0;
+      --card: #ffffff;
+      --text-dark: #111111;
+      --text-mid: #444444;
+      --text-soft: #888888;
+      --accent-gradient: linear-gradient(135deg, #ff6b8a 0%, #ff9a5c 40%, #c77dff 100%);
+      --accent-gradient-alt: linear-gradient(135deg, #a78bfa 0%, #f472b6 60%, #fb923c 100%);
+      --btn-bg: #111111;
+      --btn-text: #ffffff;
+      --border: #e5e5e5;
+      --check: #111111;
+      --tag-bg: #f0f0f0;
+      --tag-text: #333;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text-dark);
+      min-height: 100vh;
+      padding: 64px 20px 80px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .brand-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      margin-bottom: 16px;
+    }
+
+    header h1 {
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: var(--text-dark);
+    }
+
+    header p {
+      margin-top: 12px;
+      font-size: 15px;
+      color: var(--text-soft);
+      font-weight: 400;
+    }
+
+    /* ── SECTIONS ── */
+    .section-label {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      margin: 56px 0 24px;
+    }
+
+    .section-label:first-of-type { margin-top: 0; }
+
+    /* ── GRID ── */
+    .grid {
+      display: grid;
+      gap: 16px;
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+
+    @media (max-width: 860px) {
+      .grid-3, .grid-2 { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 560px) {
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    /* ── CARD ── */
+    .card {
+      background: var(--card);
+      border-radius: 22px;
+      padding: 28px 24px 28px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.07);
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .card-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      border-radius: 50px;
+      padding: 4px 12px;
+      margin-bottom: 18px;
+      width: fit-content;
+    }
+
+    /* featured card gets gradient header area */
+    .card.featured .card-header {
+      background: var(--accent-gradient);
+      margin: -28px -24px 0;
+      padding: 22px 24px 22px;
+      border-radius: 22px 22px 0 0;
+    }
+
+    .card.featured .card-tag {
+      background: rgba(255,255,255,0.3);
+      color: #fff;
+    }
+
+    .card.featured .price-wrap .amount { color: #fff; }
+    .card.featured .price-wrap .period { color: rgba(255,255,255,0.8); }
+
+    /* motion card gradient */
+    .card.motion-featured .card-header {
+      background: var(--accent-gradient-alt);
+      margin: -28px -24px 0;
+      padding: 22px 24px 22px;
+      border-radius: 22px 22px 0 0;
+    }
+    .card.motion-featured .card-tag {
+      background: rgba(255,255,255,0.3);
+      color: #fff;
+    }
+    .card.motion-featured .price-wrap .amount { color: #fff; }
+    .card.motion-featured .price-wrap .period { color: rgba(255,255,255,0.8); }
+
+    .price-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+      margin-bottom: 4px;
+    }
+
+    .price-wrap .amount {
+      font-size: clamp(30px, 4vw, 40px);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      color: var(--text-dark);
+    }
+
+    .price-wrap .period {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-soft);
+    }
+
+    .card-desc {
+      font-size: 12px;
+      color: var(--text-soft);
+      margin-bottom: 18px;
+      line-height: 1.45;
+    }
+
+    /* card body spacing */
+    .card-body { margin-top: 20px; }
+
+    .btn {
+      display: block;
+      width: 100%;
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      border: none;
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      padding: 13px 20px;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      transition: opacity .15s;
+      margin-bottom: 20px;
+    }
+
+    .btn:hover { opacity: 0.8; }
+
+    /* features list */
+    .features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text-mid);
+      line-height: 1.4;
+    }
+
+    .features li svg {
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* ── SINGLE-ITEM CARDS (full width) ── */
+    .grid-1 { grid-template-columns: 1fr; }
+
+    .card.wide .price-wrap .amount { font-size: clamp(34px, 5vw, 50px); }
+
+    /* footer */
+    footer {
+      text-align: center;
+      margin-top: 72px;
+      font-size: 12px;
+      color: var(--text-soft);
+      letter-spacing: 0.05em;
+    }
+
+    footer span { font-weight: 700; color: var(--text-dark); }
+
+    /* divider */
+    .divider {
+      max-width: 1080px;
+      margin: 48px auto 0;
+      border: none;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand-tag">Play Designs</div>
+  <h1>Creative Pricing</h1>
+  <p>Transparent rates for every project, big or small.</p>
+</header>
+
+<!-- ══ GRAPHIC DESIGN ══ -->
+<div class="section-label">Graphic Design</div>
+
+<div class="grid grid-3" style="max-width:1080px;margin:0 auto;">
+
+  <div class="card">
+    <div class="card-tag">Starter</div>
+    <div class="price-wrap">
+      <span class="amount">MWK 30,000</span>
+    </div>
+    <div class="card-desc">Social Media Single Post</div>
+    <div class="card-body">
+      <a href="https://wa.me/265880790330" class="btn">Order Now</a>
+      <ul class="features">
+        <li><?xml version="1.0"?><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6.5" stroke="#111" stroke-width="1.2"/><path d="M4 7l2 2 4-4" stroke="#111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>1 static post design</li>
+        <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6.5" stroke="#111" stroke-width="1.2"/><path d="M4 7l2 2 4-4" stroke="#111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>PNG &amp; JPG export</li>
+        <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6.5" stroke="#111" stroke-width="1.2"/><path d="M4 7l2 2 4-4" stroke="#111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>1 revision</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-tag">Popular</div>
+    <div class="price-wrap">
+      <span class="amount">MWK 35,000</span>
+    </div>
+    <div class="card-desc">Poster / Flyer / Business Card / Certificate</div>
+    <div class="card-body">
+      <a href="https://wa.me/265880790330" class="btn">Order Now</a>
+      <ul class="features">
+        <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6.5" stroke="#111" stroke-width="1.2"/><path d="M4 7l2 2 4-4" stroke="#111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Print-ready file</li>
+        <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6.5" stroke="#111" stroke-width="1.2"/><path d="M4 7l2 2 4-4" stroke="#111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>PNG / PDF export</li>
+        <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6.5" stroke="#111" stroke-width="1.2"/><path d="M4 7l2 2 4-4" stroke="#111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>2 revisions</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card featured">
+    <div class="card-header">
+      <div class="card-tag">Event</div>
+      <div class="price-wrap">
+        <span class="amount">MWK 50,000</span>
+      </div>
+      <div class="card-desc" style="color:rgba(255,255,255,0.8)">Event Banner Design</div>
+    </div>
+    <div class="card-body">
+      <a href="https://wa.me/265880790330" class="btn">Order Now</a>
+      <ul class="features">
+        <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6.5" stroke="#111" stroke-width="1.2"/><path d="M4 7l2 2 4-4" stroke="#111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Large-format banner</li>
+        <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6.5" stroke="#111" stroke-width="1.2"/><path d="M4 7l2 2 4-4" stroke="#111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Print &amp; digital formats</li>
+        <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6.5" stroke="#111" stroke-width="1.2"/><path d="M4 7l2 2 4-4" stroke="#111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>2 revisions</li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<!-- Social media packs row -->
+<div class="grid grid-2" style="max-width:1080px;margin:16px auto 0;">
+
+  <div class="card">
+    <div class="card-tag">Pack</div>
+    <div class="price-wrap">
+      <span class="amount">MWK 150,000</span>
+    </div>
+    <div class="card-desc">Social Media Design Pack — 10 posts</div>
+    <div class="card-body">
+      <a href="https://wa.me/265880790330" class="btn">Order Now</a>
+      <ul class="features">
+        <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6.5" stroke="#111" stroke-width="1.2"/><path d="M4 7l2 2 4-4" stroke="#111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>10 unique post designs</li>
+        <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6.5" stroke="#111" stroke-width="1.2"/><path d="M4 7l2 2 4-4" stroke="#111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Consistent brand look</li>
+        <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6.5" stroke="#111" stroke-width="1.2"/><path d="M4 7l2 2 4-4" stroke="#111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>PNG &amp; source files</li>
+        <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6.5" stroke="#111" stroke-width="1.2"/><path d="M4 7l2 2 4-4" stroke="#111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>3 revisions</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-tag">Campaign</div>
+    <div class="price-wrap">
+      <span class="amount">MWK 350,000</span>
+    </div>
+    <div class="card-desc">Campaign Creative Pack — posters, banners &amp; story designs</div>
+    <div class="card-body">
+      <a href="https://wa.me/265880790330" class="btn">Order Now</a>
+      <ul class="features">
+        <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6.5" stroke="#111" stroke-width="1.2"/><path d="M4 7l2 2 4-4" stroke="#111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Full campaign suite</li>
+        <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6.5" stroke="#111" stroke-width="1.2"/><path d="M4 7l2 2 4-4" stroke="#111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Posters, banners &amp; story sizes</li>
+        <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6.5" stroke="#111" stroke-width="1.2"/><path d="M4 7l2 2 4-4" stroke="#111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Unlimited revisions</li>
+        <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6.5" stroke="#111" stroke-width="1.2"/><path d="M4 7l2 2 4-4" stroke="#111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Priority delivery</li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<hr class="divider"/>
+
+<!-- ══ LOGO & BRANDING ══ -->
+<div class="section-label">Logo &amp; Brand Identity</div>
+
+<div class="grid grid-3" style="max-width:1080px;margin:0 auto;">
+
+  <div class="card">
+    <div class="card-tag">Starter</div>
+    <div class="price-wrap">
+      <span class="amount">MWK 100,000</span>
+    </div>
+    <div class="card-desc">Logo Design Starter Pack</div>
+    <div class="card-body">
+      <a href="https://wa.me/265880790330" class="btn">Get Started</a>
+      <ul class="features">
+        <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6.5" stroke="#111" stroke-width="1.2"/><path d="M4 7l2 2 4-4" stroke="#111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>2 logo concepts</li>
+        <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6.5" stroke="#111" stroke-width="1.2"/><path d="M4 7l2 2 4-4" stroke="#111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>2 revisions</li>
+        <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6.5" stroke="#111" stroke-width="1.2"/><path d="M4 7l2 2 4-4" stroke="#111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>1 presentation sample</li>
+        <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6.5" stroke="#111" stroke-width="1.2"/><path d="M4 7l2 2 4-4" stroke="#111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>PNG &amp; SVG files</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card featured">
+    <div class="card-header">
+      <div class="card-tag">Full Kit</div>
+      <div class="price-wrap">
+        <span class="amount">MWK 180,000</span>
+      </div>
+      <div class="card-desc" style="color:rgba(255,255,255,0.8)">Full Brand Identity Kit</div>
+    </div>
+    <div class="card-body">
+      <a href="https://wa.me/265880790330" class="btn">Get Started</a>
+      <ul class="features">
+        <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6.5" stroke="#111" stroke-width="1.2"/><path d="M4 7l2 2 4-4" stroke="#111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Full logo suite</li>
+        <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6.5" stroke="#111" stroke-width="1.2"/><path d="M4 7l2 2 4-4" stroke="#111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Color palette</li>
+        <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6.5" stroke="#111" stroke-width="1.2"/><path d="M4 7l2 2 4-4" stroke="#111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Typography system</li>
+        <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6.5" stroke="#111" stroke-width="1.2"/><path d="M4 7l2 2 4-4" stroke="#111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Brand guide PDF</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-tag">Rebrand</div>
+    <div class="price-wrap">
+      <span class="amount">MWK 250,000</span>
+    </div>
+    <div class="card-desc">Rebranding Package</div>
+    <div class="card-body">
+      <a href="https://wa.me/265880790330" class="btn">Let's Talk</a>
+      <ul class="features">
+        <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6.5" stroke="#111" stroke-width="1.2"/><path d="M4 7l2 2 4-4" stroke="#111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Complete brand overhaul</li>
+        <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6.5" stroke="#111" stroke-width="1.2"/><path d="M4 7l2 2 4-4" stroke="#111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>New logo + identity system</li>
+        <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6.5" stroke="#111" stroke-width="1.2"/><path d="M4 7l2 2 4-4" stroke="#111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Unlimited revisions</li>
+        <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6.5" stroke="#111" stroke-width="1.2"/><path d="M4 7l2 2 4-4" stroke="#111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Brand guide PDF</li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<hr class="divider"/>
+
+<!-- ══ MOTION & VIDEO ══ -->
+<div class="section-label">Motion &amp; Video</div>
+
+<div class="grid grid-2" style="max-width:1080px;margin:0 auto;">
+
+  <div class="card">
+    <div class="card-tag">Motion</div>
+    <div class="price-wrap">
+      <span class="amount">MWK 60,000</span>
+    </div>
+    <div class="card-desc">Motion Poster or Animated Flyer</div>
+    <div class="card-body">
+      <a href="https://wa.me/265880790330" class="btn">Order Now</a>
+      <ul class="features">
+        <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6.5" stroke="#111" stroke-width="1.2"/><path d="M4 7l2 2 4-4" stroke="#111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Animated poster or flyer</li>
+        <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6.5" stroke="#111" stroke-width="1.2"/><path d="M4 7l2 2 4-4" stroke="#111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>MP4 &amp; GIF formats</li>
+        <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6.5" stroke="#111" stroke-width="1.2"/><path d="M4 7l2 2 4-4" stroke="#111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Social-ready sizing</li>
+        <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6.5" stroke="#111" stroke-width="1.2"/><path d="M4 7l2 2 4-4" stroke="#111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>2 revisions</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card motion-featured">
+    <div class="card-header">
+      <div class="card-tag">Promo</div>
+      <div class="price-wrap">
+        <span class="amount">MWK 70,000</span>
+      </div>
+      <div class="card-desc" style="color:rgba(255,255,255,0.8)">Short Promo Video (15–30 seconds)</div>
+    </div>
+    <div class="card-body">
+      <a href="https://wa.me/265880790330" class="btn">Order Now</a>
+      <ul class="features">
+        <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6.5" stroke="#111" stroke-width="1.2"/><path d="M4 7l2 2 4-4" stroke="#111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>15–30 second video</li>
+        <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6.5" stroke="#111" stroke-width="1.2"/><path d="M4 7l2 2 4-4" stroke="#111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>HD MP4 export</li>
+        <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6.5" stroke="#111" stroke-width="1.2"/><path d="M4 7l2 2 4-4" stroke="#111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Background music included</li>
+        <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6.5" stroke="#111" stroke-width="1.2"/><path d="M4 7l2 2 4-4" stroke="#111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>2 revisions</li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <p>© 2025 <span>Play Designs</span> · All prices in Malawian Kwacha (MWK)</p>
+  <p style="margin-top:6px;">To order, reach out via WhatsApp or DM on Instagram.</p>
+</footer>
+
+</body>
+</html>
